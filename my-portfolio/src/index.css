@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+}
+
+:root {
+  /* Richer colors for Light Mode to prevent the "white" look */
+  --blob-one: rgba(37, 99, 235, 0.5); /* Saturated Blue */
+  --blob-two: rgba(139, 92, 246, 0.5); /* Saturated Purple */
+}
+
+.dark {
+  --blob-one: rgba(30, 58, 138, 0.4);
+  --blob-two: rgba(88, 28, 135, 0.4);
+}
+
+body {
+  margin: 0;
+  @apply antialiased min-h-screen font-sans overflow-hidden;
+}
+
+/* 💎 GLASS UTILITY */
+.glass {
+  /* Light mode: Lowered background opacity to 0.2 to see through to the gradient */
+  background: rgba(255, 255, 255, 0.2); 
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+}
+
+.dark .glass {
+  background: rgba(15, 15, 15, 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes mesh {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(8%, 8%) scale(1.1); }
+}
+
+.blob-bg {
+  position: absolute;
+  width: 80vw;
+  height: 80vw;
+  filter: blur(100px);
+  z-index: -1;
+  animation: mesh 12s infinite ease-in-out;
+  pointer-events: none;
+}
