@@ -56,8 +56,8 @@ export default function App() {
 
   const handleDownload = () => {
     const link = document.createElement("a");
-    link.href = "/assets/Marouane_Zgourra.pdf";
-    link.download = "Marouane_Zgourra.pdf";
+    link.href = "/assets/Marouane-Zgourra-Resume.pdf";
+    link.download = "Marouane-Zgourra-Resume.pdf";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
